@@ -1,0 +1,73 @@
+{
+  "name": "techora",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/run.mjs dev",
+    "build": "node scripts/run.mjs build",
+    "start": "node scripts/run.mjs start",
+    "lint": "node scripts/run.mjs lint",
+    "typecheck": "node scripts/run.mjs typecheck",
+    "test": "node scripts/run.mjs test",
+    "test:e2e": "node scripts/run.mjs test:e2e",
+    "db:generate": "node scripts/run.mjs db:generate",
+    "db:migrate": "node scripts/run.mjs db:migrate",
+    "db:seed": "node scripts/run.mjs db:seed",
+    "admin:create": "node scripts/run.mjs admin:create",
+    "admin:seed": "node scripts/run.mjs admin:seed",
+    "db:local": "node scripts/run.mjs db:local",
+    "db:local:setup": "node scripts/run.mjs db:local:setup"
+  },
+  "dependencies": {
+    "@better-auth/prisma-adapter": "^1.7.17",
+    "@fontsource-variable/manrope": "^5.3.0",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-slot": "^1.2.3",
+    "bcryptjs": "^3.0.2",
+    "better-auth": "^1.7.17",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.2.3",
+    "jose": "^6.1.0",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.23.24",
+    "next": "^16.0.0",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.16.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.3.0",
+    "sharp": "^0.35.5",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.3.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.7",
+    "@electric-sql/pglite-socket": "^0.0.12",
+    "@playwright/test": "^1.56.1",
+    "@tailwindcss/postcss": "^4.1.16",
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.0.0",
+    "prettier": "^3.9.10",
+    "prisma": "7.10.1",
+    "tailwindcss": "^4.1.16",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.6"
+  },
+  "type": "module",
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "@prisma/config": {
+      "effect": "^3.22.1"
+    },
+    "minimatch": "^11.0.1"
+  }
+}
