@@ -1,0 +1,11 @@
+CREATE TABLE "Role" ("code" TEXT PRIMARY KEY,"name" TEXT NOT NULL);
+CREATE TABLE "Permission" ("code" TEXT PRIMARY KEY,"name" TEXT NOT NULL);
+CREATE TABLE "RolePermission" ("roleCode" TEXT NOT NULL,"permissionCode" TEXT NOT NULL,PRIMARY KEY ("roleCode","permissionCode"));
+INSERT INTO "Role" VALUES ('CUSTOMER','Customer'),('SUPER_ADMIN','Super Admin'),('STORE_MANAGER','Store Manager'),('INVENTORY_MANAGER','Inventory Manager'),('ORDER_MANAGER','Order Manager');
+INSERT INTO "Permission" VALUES ('products','Products and categories'),('inventory','Inventory'),('orders','Order management'),('customers','Customer records'),('content','Store content'),('promotions','Promotions'),('reports','Sales reports'),('users','Staff and permission management');
+INSERT INTO "RolePermission" SELECT 'SUPER_ADMIN',"code" FROM "Permission";
+INSERT INTO "RolePermission" SELECT 'STORE_MANAGER',"code" FROM "Permission" WHERE "code"!='users';
+INSERT INTO "RolePermission" VALUES ('INVENTORY_MANAGER','inventory'),('ORDER_MANAGER','orders'),('ORDER_MANAGER','customers');
+ALTER TABLE "RolePermission" ADD FOREIGN KEY ("roleCode") REFERENCES "Role"("code") ON DELETE CASCADE;
+ALTER TABLE "RolePermission" ADD FOREIGN KEY ("permissionCode") REFERENCES "Permission"("code") ON DELETE CASCADE;
+ALTER TABLE "User" ADD CONSTRAINT "User_role_fkey" FOREIGN KEY ("role") REFERENCES "Role"("code");

@@ -1,0 +1,11 @@
+CREATE TABLE "PriceSchedule" ("id" TEXT NOT NULL PRIMARY KEY,"variantId" TEXT NOT NULL,"price" INTEGER NOT NULL,"salePrice" INTEGER,"scheduledAt" TIMESTAMP(3) NOT NULL,"appliedAt" TIMESTAMP(3),"actorId" TEXT NOT NULL);
+CREATE INDEX "PriceSchedule_appliedAt_scheduledAt_idx" ON "PriceSchedule"("appliedAt","scheduledAt");
+ALTER TABLE "PriceSchedule" ADD CONSTRAINT "PriceSchedule_variantId_fkey" FOREIGN KEY ("variantId") REFERENCES "Variant"("id") ON DELETE RESTRICT;
+CREATE TABLE "Banner" ("id" TEXT NOT NULL PRIMARY KEY,"name" TEXT NOT NULL,"title" TEXT NOT NULL,"description" TEXT NOT NULL,"image" TEXT NOT NULL,"href" TEXT NOT NULL,"active" BOOLEAN NOT NULL DEFAULT true,"position" INTEGER NOT NULL DEFAULT 0,"startsAt" TIMESTAMP(3) NOT NULL,"endsAt" TIMESTAMP(3) NOT NULL);
+CREATE TABLE "ContentPage" ("id" TEXT NOT NULL PRIMARY KEY,"slug" TEXT NOT NULL,"title" TEXT NOT NULL,"body" TEXT NOT NULL,"image" TEXT,"categoryId" TEXT,"published" BOOLEAN NOT NULL DEFAULT false);
+CREATE UNIQUE INDEX "ContentPage_slug_key" ON "ContentPage"("slug");
+ALTER TABLE "Variant" ADD CONSTRAINT "Variant_stock_nonnegative" CHECK ("stock">=0),ADD CONSTRAINT "Variant_price_nonnegative" CHECK ("price">=0),ADD CONSTRAINT "Variant_sale_price_valid" CHECK ("salePrice" IS NULL OR ("salePrice">=0 AND "salePrice"<="price"));
+ALTER TABLE "CartItem" ADD CONSTRAINT "CartItem_quantity_valid" CHECK ("quantity">0 AND "quantity"<=99);
+ALTER TABLE "Review" ADD CONSTRAINT "Review_rating_valid" CHECK ("rating">=1 AND "rating"<=5);
+ALTER TABLE "Order" ADD CONSTRAINT "Order_amounts_valid" CHECK ("total">=0 AND "subtotal">=0 AND "discount">=0 AND "discount"<="subtotal" AND "shipping">=0 AND "total"="subtotal"-"discount"+"shipping");
+ALTER TABLE "Promotion" ADD CONSTRAINT "Promotion_values_valid" CHECK ("amount">=0 AND "used">=0 AND "usageLimit">=1 AND "used"<="usageLimit" AND "minimum">=0 AND "endsAt">"startsAt" AND ("type"!='PERCENT' OR "amount"<=100));
